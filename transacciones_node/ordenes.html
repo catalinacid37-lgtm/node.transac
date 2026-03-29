@@ -1,0 +1,26 @@
+<form id="formOrden">
+  <input type="text" id="rut" placeholder="RUT Cliente">
+  <input type="number" id="direccion" placeholder="ID Dirección">
+  <input type="number" id="producto" placeholder="ID Producto">
+  <input type="number" id="cantidad" placeholder="Cantidad">
+  <button type="submit">Crear Orden</button>
+</form>
+
+<pre id="resultado"></pre>
+
+<script>
+document.getElementById('formOrden').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const res = await fetch('http://localhost:3003/orden',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({
+      rut_cliente: document.getElementById('rut').value,
+      direccion_id: +document.getElementById('direccion').value,
+      productos: [{id_producto:+document.getElementById('producto').value, cantidad:+document.getElementById('cantidad').value}]
+    })
+  });
+  const data = await res.json();
+  document.getElementById('resultado').textContent = JSON.stringify(data,null,2);
+});
+</script>
